@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>Life Admin Catcher</title>
+</head>
+<body>
+  <header>
+    <h1>Life Admin Catcher</h1>
+    <span id="engine" class="pill" title="Which extractor ran"></span>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="catch" aria-selected="true">This page</button>
+    <button role="tab" data-tab="upcoming" aria-selected="false">Coming up</button>
+    <button role="tab" data-tab="subs" aria-selected="false">Subscriptions</button>
+  </nav>
+
+  <section id="tab-catch" role="tabpanel">
+    <p id="status" class="muted">Reading this page…</p>
+    <ul id="found" class="items"></ul>
+    <div id="actions" class="actions" hidden>
+      <button id="save" class="primary">Save selected</button>
+      <button id="ics">Download .ics</button>
+    </div>
+  </section>
+
+  <section id="tab-upcoming" role="tabpanel" hidden>
+    <ul id="upcoming-list" class="items"></ul>
+  </section>
+
+  <section id="tab-subs" role="tabpanel" hidden>
+    <p id="subs-total" class="muted"></p>
+    <ul id="subs-list" class="items"></ul>
+  </section>
+
+  <footer class="muted" id="offline" hidden>
+    Can't reach the backend at 127.0.0.1:8765. Start it with
+    <code>./run.sh</code> in the backend folder.
+  </footer>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

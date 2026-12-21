@@ -1,0 +1,1 @@
+"""Life Admin Catcher backend."""
